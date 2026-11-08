@@ -30,6 +30,7 @@ NS-3 network simulation, and cybersecurity capabilities per the deployment plan.
 - `/docs/` — Documentation, figures, references
 
 ## State & Memory
+- For EGM review tracking, read `docs/egm/README.md` and `.agents/board/backlog/R008-egm-review.md`. Keep unresolved findings open until repair evidence is recorded.
 - **ALWAYS** read `.agents/memory/state.md` at the start of every session.
 - **ALWAYS** update `.agents/memory/state.md` after completing a milestone.
 - Check `.agents/board/` for current task status before starting new work.
