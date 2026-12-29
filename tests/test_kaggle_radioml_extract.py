@@ -1,4 +1,4 @@
-"""Runs the Kaggle extraction notebook on a small made-up file with RadioML's layout."""
+"""Runs the Kaggle extraction notebook, and its local twin, on a small made-up file with RadioML's layout."""
 
 import csv
 import json
@@ -11,6 +11,7 @@ import matplotlib
 import numpy as np
 import pytest
 
+from scripts.extract_radioml_clean import extract
 from src.training.dataset_loader import MODULATION_CLASSES
 
 matplotlib.use("Agg")
@@ -145,3 +146,19 @@ def test_off_kaggle_nothing_is_ever_downloaded(tmp_path: Path, monkeypatch: pyte
     with pytest.raises(FileNotFoundError, match="Add Input"):
         _run(tmp_path)
     assert calls == []
+
+
+def test_local_script_makes_the_same_files_as_the_notebook(tmp_path: Path, source: Path) -> None:
+    _write_source(source)
+    _run(tmp_path)
+    extract(source, tmp_path / "local", KEEP)
+    for name in ("radioml_clean_iq.npy", "radioml_clean_labels.csv", "radioml_clean_about.json"):
+        assert (tmp_path / "local" / name).read_bytes() == (tmp_path / "out" / name).read_bytes(), name
+    with pytest.raises(FileExistsError):
+        extract(source, tmp_path / "local", KEEP)
+
+
+def test_local_script_refuses_a_file_in_another_order(tmp_path: Path, source: Path) -> None:
+    _write_source(source, swap_kinds=True)
+    with pytest.raises(ValueError, match="not in the expected order"):
+        extract(source, tmp_path / "local", KEEP)
