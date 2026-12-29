@@ -64,7 +64,7 @@ batch /= np.sqrt((batch**2).mean(axis=(1, 2), keepdims=True))  # remove the volu
 | Nothing is used twice | **Passed.** No repeated slice, stretch of air or RadioML signal |
 | It works on the real thing | **Passed for a plain tone.** See the scores below |
 | Enough variety | **Not yet.** 24 kinds of signal, but mixed into one empty-air recording. We want at least three setups; we have two |
-| Anyone can rebuild it | **Partly.** A second build gave identical files, but three recording settings are unknown |
+| Anyone can rebuild it | **Partly.** A second build gave identical files. The long recording's settings were reported by the lab, but aren't stored in the file |
 
 ## First scores
 
@@ -87,7 +87,7 @@ With its line carried over from the mixed data instead of set again, the AI's fa
 
 ## Limits
 
-- **Unknown settings:** the frequency, sample rate and gain of the four-minute recording. We assume it came from our own receiver, with the transmitter off. December's 1 MS/s sample rate is inferred, not confirmed.
+- **Reported settings:** the lab reported 915 MHz, 1 MS/s and 10 dB gain for the four-minute recording, with the antenna connected and the transmitter's output off ([details](../../results/calibration/usrp-ambient-20261121/README.md)). The file itself doesn't store them. December used 30 dB gain, and its 1 MS/s sample rate is inferred, not confirmed. A `manifest.json` made before 29 December's update still says "unknown"; the data is the same.
 - **One empty-air recording** supplies all the mixed data, so the first exam shows how a detector does on that setup only.
 - **The final exam is one kind of signal.** Its weakest group comes from three recordings, and December's empty air holds a very faint trace, most likely our own transmitter.
 - **The receiver's own mark** at the centre holds about 28% of the empty-air power, and `snr_db` counts it as part of the air.

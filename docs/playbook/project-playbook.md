@@ -13,7 +13,7 @@ This playbook covers the whole project so far: what we're building, what we did,
 
 **Where we are on 29 December 2026:**
 
-- The software is built, audited and repaired. 350 automatic tests pass and 1 is skipped.
+- The software is built, audited and repaired. All 379 automatic tests pass.
 - We have our own radio recordings: 59 short ones and one long recording of empty air.
 - We built our own dataset: **236,573 labelled slices**, with 24 kinds of signal hidden in real empty air at 16 strengths.
 - A small, quick AI trained on it caught **93% of the weakest real signals** in our final exam. Judging by loudness alone caught 2%. That weakest group comes from only three recordings of one plain tone, so it's promising, not proof.
@@ -153,7 +153,7 @@ The first four parts are exactly half busy and half free. The final exam has 4,9
 | Labels are true | **Passed.** 95% of strengths are within 0.85 dB at the weakest level, and closer at stronger ones |
 | Nothing is used twice | **Passed.** No slice, stretch of air or RadioML signal is repeated |
 | It works on real signals | **Passed for a plain tone only** |
-| Anyone can rebuild it | **Partly.** A second build was identical, but three settings of the long recording are unknown |
+| Anyone can rebuild it | **Partly.** A second build was identical. The long recording's settings were reported by the lab, but the file doesn't store them |
 | Enough variety | **Not yet.** All mixed data uses one empty-air recording. We want at least three setups and have two |
 
 # 8. The first scores
@@ -205,7 +205,7 @@ Each line is set for about 1% false alarms. The AI here is the small, quick one.
 6. **Remove or vary the volume before training.** Setups differ in loudness, and loudness is not the answer.
 7. **Turn the stored whole numbers into decimals before any calculation.** The project's older loudness code goes wrong with large whole numbers, a known open problem.
 8. **Unplug the transmitter for empty air.** Turning it off probably wasn't enough.
-9. **Write down frequency, sample rate, gain, antenna and time for every recording.** We're still missing three of these for our most useful recording.
+9. **Write down frequency, sample rate, gain, antenna and time for every recording.** For our most useful recording, these came only from the lab's notes, because the file doesn't store them.
 10. **Keep the final exam real and untouched.** Never teach with it or tune on it.
 11. **Say what a score covers.** "93%" means little without "one plain tone, three recordings".
 12. **Never overwrite originals.** Our scripts refuse to, and each dataset file has a fingerprint.
@@ -284,8 +284,8 @@ On our computer, the build and the checks each took a few minutes.
 
 | Step | Why | Done when |
 |---|---|---|
-| 1. Make a safe copy | The dataset is only on one computer, and the new code isn't saved in version control | The code is committed and the data is backed up |
-| 2. Find three settings | The long recording's frequency, sample rate and gain are unknown | They're written in the recipe and fact sheet |
+| 1. Back up the data | The code is on GitHub, but the finished dataset is only on one computer | A second copy exists |
+| 2. Confirm three settings | The lab reported 915 MHz, 1 million samples per second and a gain of 10 for the long recording, but the file doesn't store them | Whoever recorded it confirms them |
 | 3. Train the project's own AI | It's the point of the project | It's scored on both exams beside the small AI, over several training runs |
 | 4. Record a third setup | All mixed data uses one empty-air recording | New empty air and signals exist from the same session, with notes |
 | 5. Record real signals that aren't plain tones | The final exam has only one kind of signal | The final exam includes several kinds |
@@ -293,11 +293,11 @@ On our computer, the build and the checks each took a few minutes.
 | 7. Repair the nine open code problems | Two were proven to give wrong numbers | Each has a fix and a test |
 | 8. Try a compressed version on a small device | That's where a real radio would run it | It has its own line and its own scores |
 
-**Before step 3:** training needs a computer or online service with TensorFlow, which isn't installed on the current one. The network already expects slices of the size we built. The scores to beat are 90% caught at -10 dB in the first exam and 93% for the weakest real signals.
+**Step 3 is ready to run.** The scripts and a step-by-step guide are in `docs/TRAIN_STEP_BY_STEP.md`. They have been tried on a small sample, but the full training hasn't been run yet. The scores to beat are 90% caught at -10 dB in the first exam and 93% for the weakest real signals.
 
 # 14. Open questions
 
-- What were the frequency, sample rate and gain of the long empty-air recording, and was the antenna connected?
+- Can whoever made the long empty-air recording confirm its reported settings: 915 MHz, 1 million samples per second, a gain of 10, antenna connected and transmitter output off?
 - Was the December sample rate really 1 million per second?
 - What caused two short rises of up to about 1 dB in the long recording's background?
 - Which transmitter caused the interference in some December recordings?
@@ -314,7 +314,8 @@ On our computer, the build and the checks each took a few minutes.
 | The dataset, with its labels, fingerprints and scores | `data/processed/sensing_dataset_v1/` |
 | Original recordings and the RadioML extract | `data/raw/` |
 | Recipe settings | `experiments/configs/sensing_dataset_v1.yaml` |
-| Labelling, building and checking scripts | `scripts/` |
+| Guide to training our own network | `docs/TRAIN_STEP_BY_STEP.md` |
+| Labelling, building, checking, training and scoring scripts | `scripts/` |
 | Notebook that extracts RadioML signals on Kaggle | `notebooks/kaggle_radioml_extract.ipynb` |
 | November audit and repair report | `docs/recovery/RECOVERY_PROGRESS.md` |
 | List of claims and how well each is supported | `docs/recovery/CLAIM_LEDGER.md` |

@@ -6,9 +6,9 @@ air:                      # real empty air: the free slices, and the background 
   path: data/raw/2026-11-21_ambient_tx_off/ampient_turned_off.iq
   first_slice: 1          # slice 0 holds the receiver's start-up spike
   gap_slices: 240         # left out between parts
-  frequency_hz: unknown
-  sample_rate_hz: unknown
-  gain_db: unknown
+  frequency_hz: 915000000 # these three were reported by the lab, not stored in the file
+  sample_rate_hz: 1000000
+  gain_db: 10
 
 signals:                  # clean RadioML 2018.01A frames, CC BY-NC-SA 4.0
   folder: data/raw/radioml_clean

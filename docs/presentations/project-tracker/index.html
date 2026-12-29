@@ -4,13 +4,13 @@
 <!-- To update this page, edit only the JSON in the "progress" script below. Open pages pick it up within seconds. -->
 <script type="application/json" id="progress">
 {
-  "updated": "2026-12-29T20:10",
+  "updated": "2026-12-30T00:15",
   "now": "Nothing is running right now",
-  "headline": "The dataset is built. Next: teach our own AI.",
+  "headline": "The training scripts are ready. Next: run them.",
   "steps": [
     {"id": "code", "name": "Code", "when": "8 Nov", "state": "done", "pic": "tests",
      "title": "The code works", "say": "We repaired the project's software first. Every blue dot is an automatic test that passes.",
-     "num": "350", "numText": "tests pass, 1 is skipped", "caption": "One dot for each test"},
+     "num": "379", "numText": "tests pass", "caption": "One dot for each test"},
     {"id": "record", "name": "Recordings", "when": "5 Dec", "state": "done", "pic": "record",
      "title": "We recorded real radio", "say": "A plain tone, sent between antennas. It fades in and out, as real signals do.",
      "num": "59", "numText": "recordings", "caption": "One recording. The dark line is our signal; time runs down.",
@@ -33,7 +33,7 @@
      "num": "93%", "numText": "of the weakest real signals caught", "caption": "Exam on mixed signals: how many each detector catches",
      "link": ["Read the whole story in the playbook", "../../playbook/project-playbook.pdf"]},
     {"id": "cnn", "name": "Our own AI", "when": "Next", "state": "next", "pic": "beat",
-     "title": "Teach the project's own AI", "say": "The scores so far come from a small, quick AI. The project's own one hasn't studied this dataset yet.",
+     "title": "Teach the project's own AI", "say": "The scripts and a step-by-step guide are ready, and a small trial worked. Next, run the full training on a computer that has the data.",
      "num": "?", "numText": "its score goes here", "caption": "The line to beat"},
     {"id": "more", "name": "More air", "when": "Later", "state": "later", "pic": "setups",
      "title": "Record a third setup", "say": "Empty air from a new place or setting, with the transmitter unplugged. Then real signals that aren't plain tones.",
@@ -44,14 +44,14 @@
     {"state": "ok", "name": "Labels are true", "say": "Strengths are right to within 1 dB."},
     {"state": "ok", "name": "Nothing is used twice", "say": "Study and exam never share a slice."},
     {"state": "ok", "name": "It works on real signals", "say": "So far, only on a plain tone."},
-    {"state": "part", "name": "Anyone can rebuild it", "say": "A second build was identical, but three settings are unknown."},
+    {"state": "part", "name": "Anyone can rebuild it", "say": "A second build was identical. The long recording's settings come from the lab's notes, not the file."},
     {"state": "no", "name": "Enough variety", "say": "The mix uses only one empty-air recording."}
   ],
   "needs": [
-    {"name": "Three settings", "say": "The frequency, sample rate and gain of the long empty-air recording."},
+    {"name": "Confirmed settings", "say": "The lab reported 915 MHz, 1 million samples per second and a gain of 10 for the long recording. Whoever made it should confirm."},
     {"name": "A third setup", "say": "Empty air, with the transmitter unplugged."},
     {"name": "Other real signals", "say": "Anything that isn't a plain tone."},
-    {"name": "A safe copy", "say": "The dataset is only on this computer, and the new code isn't saved in git yet."}
+    {"name": "A safe copy", "say": "The code is on GitHub. The finished dataset is still only on this computer."}
   ]
 }
 </script>
@@ -126,8 +126,8 @@ function chart(x,mini,series){const S=PICS.scores,slim=x.w<520,l=mini?6:58,r=min
  if(!mini){[0,50,100].forEach(v=>{line(x,[l,x.w-r],[Y(v),Y(v)],C('rule'),1);text(x,v+'%',l-10,Y(v),{align:'right',size:15,color:C('ink2')})});text(x,'weak signal',l,x.h-30,{size:slim?13:15,color:C('ink2')});text(x,'as strong as the noise',x.w-r,x.h-30,{size:slim?13:15,align:'right',color:C('ink2')})}
  let nx=16;series.forEach(([k,name,color,dash,dy])=>{line(x,S.x.map(X),S[k].map(Y),color,mini?2:3.5,dash);if(mini)return;const px=slim?nx:x.w-r+12,py=slim?20:Y(100)+dy;text(x,name,px,py,{bold:true,size:slim?13:16});nx+=x.measureText(name).width+18;x.fillStyle=color;x.fillRect(px,py+12,34,4)});return{X,S}}
 const DRAW={
-tests(x,m){const n=351,c=Math.ceil(Math.sqrt(n*x.w/x.h)),s=Math.min(x.w/c,x.h/Math.ceil(n/c)),cc=m?14:c,q=m?14*Math.max(1,Math.round(14*x.h/x.w)):n,ss=m?Math.min(x.w/cc,x.h/Math.ceil(q/cc)):s,ox=(x.w-cc*ss)/2,oy=(x.h-Math.ceil(q/cc)*ss)/2;
- for(let i=0;i<q;i++){x.beginPath();x.arc(ox+(i%cc+.5)*ss,oy+((i/cc|0)+.5)*ss,ss*.3,0,7);if(i===n-1){x.strokeStyle=C('quiet');x.lineWidth=2;x.stroke()}else{x.fillStyle=C('signal');x.fill()}}},
+tests(x,m){const n=379,c=Math.ceil(Math.sqrt(n*x.w/x.h)),s=Math.min(x.w/c,x.h/Math.ceil(n/c)),cc=m?14:c,q=m?14*Math.max(1,Math.round(14*x.h/x.w)):n,ss=m?Math.min(x.w/cc,x.h/Math.ceil(q/cc)):s,ox=(x.w-cc*ss)/2,oy=(x.h-Math.ceil(q/cc)*ss)/2;
+ for(let i=0;i<q;i++){x.beginPath();x.arc(ox+(i%cc+.5)*ss,oy+((i/cc|0)+.5)*ss,ss*.3,0,7);x.fillStyle=C('signal');x.fill()}},
 record(x,m){x.drawImage(tiles('record')[0],0,0,x.w,x.h);if(!m)text(x,'almost gone here',x.w*.5+(x.w<520?30:70),PICS.record.dip*x.h,{bold:true,size:x.w<520?15:18,halo:true})},
 label(x,m){const v=PICS.label,l=m?0:16,lo=-18,hi=10,X=i=>l+i/(v.length-1)*(x.w-2*l),Y=d=>(hi-d)/(hi-lo)*x.h;line(x,[0,x.w],[Y(0),Y(0)],C('quiet'),m?1:2,[7,6]);line(x,v.map((_,i)=>X(i)),v.map(Y),C('signal'),m?1.5:3);
  if(!m){text(x,'stronger than the noise',x.w/2,Y(0)-26,{size:16,halo:true,align:'center',color:C('ink2')});text(x,'weaker than the noise',16,Y(0)+26,{size:16,halo:true,color:C('ink2')})}},
