@@ -14,7 +14,7 @@ import re
 
 import numpy as np
 
-FRAME = 1024                # matches num_samples_per_frame in configs/sdr_config.yaml
+FRAME = 1024                # matches num_samples_per_frame in experiments/configs/sdr_config.yaml
 TONE_CYCLES = 0.24947       # tone frequency / sample rate; the captures stay within +-1.2e-4 of this
 GUARD_BINS = 50             # FFT bins each side of the tone left out of the noise estimate
 DETECT = 10.0               # tone bin must exceed noise by this ratio (noise-only chance about 5e-5)

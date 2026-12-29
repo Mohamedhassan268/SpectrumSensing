@@ -240,7 +240,7 @@ python -m scripts.label_capture_snr --captures <recordings folder> --output <new
 
 This script measures plain tones, and it only accepts file names like our December ones (`sig_915MHz_g30_gen-35dBm_r1.cfile`). A new setup needs a small change to it, and other kinds of signal need a different measurement.
 
-**C. Build the dataset.** The recipe's settings are in `configs/sensing_dataset_v1.yaml`. The output folder must be new.
+**C. Build the dataset.** The recipe's settings are in `experiments/configs/sensing_dataset_v1.yaml`. The output folder must be new.
 
 ```
 python -m scripts.build_sensing_dataset --output data/processed/<new folder>
@@ -313,7 +313,7 @@ On our computer, the build and the checks each took a few minutes.
 | Dataset fact sheet | `docs/datasets/sensing_dataset_v1.md` |
 | The dataset, with its labels, fingerprints and scores | `data/processed/sensing_dataset_v1/` |
 | Original recordings and the RadioML extract | `data/raw/` |
-| Recipe settings | `configs/sensing_dataset_v1.yaml` |
+| Recipe settings | `experiments/configs/sensing_dataset_v1.yaml` |
 | Labelling, building and checking scripts | `scripts/` |
 | Notebook that extracts RadioML signals on Kaggle | `notebooks/kaggle_radioml_extract.ipynb` |
 | November audit and repair report | `docs/recovery/RECOVERY_PROGRESS.md` |

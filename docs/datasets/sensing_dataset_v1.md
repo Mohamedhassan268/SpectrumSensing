@@ -2,7 +2,7 @@
 
 **Purpose:** teach and test a detector that answers one question: is this slice of radio busy or free?
 
-**Built:** 2026-12-29 with `scripts/build_sensing_dataset.py` and `configs/sensing_dataset_v1.yaml`. The data is in `data/processed/sensing_dataset_v1/`, which git ignores (984 MB).
+**Built:** 2026-12-29 with `scripts/build_sensing_dataset.py` and `experiments/configs/sensing_dataset_v1.yaml`. The data is in `data/processed/sensing_dataset_v1/`, which git ignores (984 MB).
 
 ## What's inside
 

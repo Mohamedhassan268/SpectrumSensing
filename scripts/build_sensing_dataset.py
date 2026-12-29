@@ -268,7 +268,7 @@ def build(config: dict, folder: Path) -> dict:
 def main() -> None:
     """Build the dataset from the command line, run from the project folder."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=Path("configs/sensing_dataset_v1.yaml"))
+    parser.add_argument("--config", type=Path, default=Path("experiments/configs/sensing_dataset_v1.yaml"))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
